@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import { getAllGuides } from '@/lib/guides';
 import { Figure, PipelineDiagram } from '@/components/Diagrams';
+
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://prashantkarna.com/' },
+};
 
 const stats = [
   { value: '07', label: 'years in MIS and BI' },
