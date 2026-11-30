@@ -1,6 +1,6 @@
 ---
-title: "What an FMS Is, and How to Build One in Google Sheets"
-description: "A flow management system tracks every order through its stages so nothing sits unnoticed. The sheet structure, the ageing formulas and the rules that keep it alive."
+title: "Build an FMS in Google Sheets: Stages, Ageing and Exceptions"
+description: "The build: one row per order, a controlled stage list, per-stage ageing formulas, an append-only stage log and the exception view that makes it useful."
 category: "Systems"
 date: "2026-11-24"
 readMinutes: 10
@@ -11,6 +11,8 @@ keywords:
   - order tracking sheet google sheets
   - job work tracking
 ---
+
+This is the build guide. For what an FMS is, what it should track and what it earns, read [the flow management system guide](/guides/what-is-a-flow-management-system).
 
 An order in a trading business passes through six to ten hands. Booking, design approval, grey procurement, dyeing, printing, quality check, packing, dispatch, invoice. Each handoff is where a day disappears.
 

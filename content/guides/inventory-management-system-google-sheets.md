@@ -12,6 +12,8 @@ keywords:
   - stock reconciliation
 ---
 
+This is the build guide. For what an IMS is, what it should track and what it earns, read [the inventory management system guide](/guides/what-is-an-inventory-management-system).
+
 Most inventory sheets die at the first stock count. The balance column says 240, the godown says 218, and nobody can explain the difference because the balance was typed, not calculated.
 
 An IMS that survives is built on movements. Balances are never entered.

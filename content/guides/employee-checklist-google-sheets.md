@@ -12,6 +12,8 @@ keywords:
   - apps script onEdit
 ---
 
+This is the build guide. For what a checklist system is, what it should cover and why most get ignored, read [the checklist system guide](/guides/what-is-a-checklist-system).
+
 Paper checklists fail because nobody reads them. A shared spreadsheet fails differently: everybody can edit everything, so nobody trusts it.
 
 The version that works has three parts. A task master only managers edit. A log that staff write to. A dashboard that is read-only and lives outside the sheet.
