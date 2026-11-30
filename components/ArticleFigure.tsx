@@ -27,7 +27,7 @@ export default function ArticleFigure({
 
   return (
     <figure className="band border-y border-[#e4d9c4] py-9">
-      <div className="wrap-narrow">
+      <div className="wrap">
         <Plate kind={kind} className="h-auto w-full" />
         <figcaption className="mt-5 max-w-[70ch] font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-[#8a8378]">
           {plateCaption(kind)}
