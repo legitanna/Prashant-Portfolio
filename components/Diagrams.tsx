@@ -171,7 +171,7 @@ export function ValueChainDiagram({ className }: Props) {
 export function FlowPlate({ className }: Props) {
   const stages = ['Book', 'Design', 'Job work', 'QC', 'Dispatch'];
   return (
-    <svg viewBox="0 0 720 130" role="img" aria-label="An order moving through five stages with an ageing flag"
+    <svg viewBox="0 0 640 130" role="img" aria-label="An order moving through five stages with an ageing flag"
       className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
       {stages.map((s, i) => (
         <g key={s}>
@@ -198,7 +198,7 @@ export function FlowPlate({ className }: Props) {
 export function StockPlate({ className }: Props) {
   const bars = [28, 44, 20, 52, 36, 58, 46, 62];
   return (
-    <svg viewBox="0 0 720 130" role="img" aria-label="Stock bars with a reorder line"
+    <svg viewBox="0 0 600 130" role="img" aria-label="Stock bars with a reorder line"
       className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <line x1="0" y1="106" x2="600" y2="106" stroke={ink} strokeWidth="1" />
       {bars.map((h, i) => (
@@ -213,7 +213,7 @@ export function StockPlate({ className }: Props) {
 
 export function ReportPlate({ className }: Props) {
   return (
-    <svg viewBox="0 0 720 130" role="img" aria-label="A table transformed into a report"
+    <svg viewBox="0 0 600 130" role="img" aria-label="A table transformed into a report"
       className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <rect x="0" y="28" width="262" height="62" stroke={ink} strokeWidth="1.1" />
       {[0, 1, 2, 3].map((i) => (
@@ -235,7 +235,7 @@ export function ReportPlate({ className }: Props) {
 export function SqlPlate({ className }: Props) {
   const tables = [0, 66, 132];
   return (
-    <svg viewBox="0 0 720 130" role="img" aria-label="Tables joined in SQL feeding a report"
+    <svg viewBox="0 0 600 130" role="img" aria-label="Tables joined in SQL feeding a report"
       className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
       {tables.map((x, ti) => (
         <g key={x}>
