@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdSlot from '@/components/AdSlot';
+import ArticleFigure from '@/components/ArticleFigure';
 import { getAllGuides, getGuide, getGuideSlugs } from '@/lib/guides';
 
 type Params = { params: { slug: string } };
@@ -60,80 +61,96 @@ export default function GuidePage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="wrap-narrow py-12 sm:py-14">
-        <nav className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#8a8f97]">
-          <Link href="/guides" className="hover:text-[#14161a]">
-            Guides
-          </Link>
-          <span className="mx-2 text-[#c9c2b6]">/</span>
-          <span>{guide.category}</span>
-        </nav>
+      <article>
+        <header className="wrap-narrow pb-9 pt-12 sm:pt-14">
+          <nav className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#8a8378]">
+            <Link href="/guides" className="transition-colors hover:text-[#7e5e24]">
+              Guides
+            </Link>
+            <span className="text-[#c8a86a]">/</span>
+            <span className="text-[#7e5e24]">{guide.category}</span>
+          </nav>
 
-        <h1 className="display text-[2.1rem] leading-[1.12] sm:text-[2.6rem]">{guide.title}</h1>
+          <h1 className="display mt-6 text-[2.05rem] leading-[1.12] sm:text-[2.6rem]">
+            {guide.title}
+          </h1>
 
-        <p className="mt-6 max-w-[58ch] text-[17px] leading-relaxed text-[#5f646c]">
-          {guide.description}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#e2ddd4] py-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#8a8f97]">
-          <span className="text-[#14161a]">Prashant Karna</span>
-          <span>Data analyst</span>
-          <time dateTime={guide.date}>
-            {new Date(guide.date).toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
-          </time>
-          <span>{guide.readMinutes} min read</span>
-        </div>
-
-        <div className="mt-10 prose-article" dangerouslySetInnerHTML={{ __html: guide.html }} />
-
-        <div className="mt-12">
-          <AdSlot slot="article-footer" />
-        </div>
-
-        <aside className="mt-14 border border-[#e2ddd4] bg-white/60 px-6 py-7">
-          <p className="eyebrow">Need this built</p>
-          <p className="mt-3 max-w-[52ch] text-[15.5px] leading-relaxed text-[#3a3f46]">
-            I build reporting packs, flow and inventory systems and dashboards for businesses
-            that run on spreadsheets. Send the file and what it has to answer.
+          <p className="mt-6 max-w-[56ch] text-[16.5px] leading-relaxed text-[#4a463e]">
+            {guide.description}
           </p>
-          <Link
-            href="/contact"
-            className="mt-5 inline-block text-[13px] text-[#24405e] underline decoration-[#c9c2b6] underline-offset-4 hover:decoration-[#24405e]"
-          >
-            Get in touch
-          </Link>
-        </aside>
 
-        {related.length > 0 && (
-          <section className="mt-14">
-            <div className="border-b border-[#14161a] pb-3">
-              <h2 className="eyebrow">Read next</h2>
-            </div>
-            <ul>
-              {related.map((g) => (
-                <li key={g.slug} className="border-b border-[#e2ddd4]">
-                  <Link href={`/guides/${g.slug}`} className="group flex items-baseline justify-between gap-6 py-5">
-                    <span>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#a8a29a]">
-                        {g.category}
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#c8a86a] py-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#8a8378]">
+            <span className="text-[#1a1713]">Prashant Karna</span>
+            <span className="text-[#c8a86a]">·</span>
+            <span>Data analyst</span>
+            <span className="text-[#c8a86a]">·</span>
+            <time dateTime={guide.date}>
+              {new Date(guide.date).toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </time>
+            <span className="text-[#c8a86a]">·</span>
+            <span>{guide.readMinutes} min read</span>
+          </div>
+        </header>
+
+        <ArticleFigure category={guide.category} figure={guide.figure} />
+
+        <div className="wrap-narrow pb-8 pt-10">
+          <div className="prose-article" dangerouslySetInnerHTML={{ __html: guide.html }} />
+
+          <div className="mt-12">
+            <AdSlot slot="article-footer" />
+          </div>
+
+          <aside className="band mt-14 border-y border-[#e4d9c4] px-6 py-7">
+            <p className="eyebrow">Need this built</p>
+            <p className="mt-3 max-w-[52ch] text-[15.5px] leading-relaxed text-[#3a3730]">
+              I build reporting packs, flow and inventory systems and dashboards for businesses
+              that run on spreadsheets. Send the file and what it has to answer.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-5 inline-block text-[13px] text-[#7e5e24] underline decoration-[#c8a86a] underline-offset-4 hover:decoration-[#7e5e24]"
+            >
+              Let&apos;s connect →
+            </Link>
+          </aside>
+
+          {related.length > 0 && (
+            <section className="mt-14">
+              <div className="border-b border-[#c8a86a] pb-3">
+                <h2 className="eyebrow">Read next</h2>
+              </div>
+              <ul>
+                {related.map((g) => (
+                  <li key={g.slug} className="border-b border-[#e4d9c4]">
+                    <Link
+                      href={`/guides/${g.slug}`}
+                      className="group flex items-baseline justify-between gap-6 py-5"
+                    >
+                      <span>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#9a917f]">
+                          {g.category}
+                        </span>
+                        <span className="mt-1.5 block text-[17.5px] text-[#1a1713] transition-colors group-hover:text-[#7e5e24]"
+                          style={{ fontFamily: 'var(--font-display), Georgia, serif' }}
+                        >
+                          {g.title}
+                        </span>
                       </span>
-                      <span className="mt-1 block text-[17px] text-[#14161a] group-hover:underline group-hover:decoration-[#c9c2b6] group-hover:underline-offset-4">
-                        {g.title}
+                      <span className="shrink-0 font-mono text-[10.5px] text-[#9a917f]">
+                        {g.readMinutes} min
                       </span>
-                    </span>
-                    <span className="shrink-0 font-mono text-[10.5px] text-[#a8a29a]">
-                      {g.readMinutes} min
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </article>
     </>
   );

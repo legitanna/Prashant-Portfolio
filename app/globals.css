@@ -139,7 +139,7 @@
 
 /* Long-form article typography */
 .prose-article {
-  color: #2b2f35;
+  color: #3a3730;
   font-size: 1.0625rem;
   line-height: 1.78;
 }
@@ -150,7 +150,7 @@
 .prose-article h2,
 .prose-article h3 {
   font-family: var(--font-display), Georgia, serif;
-  color: #14161a;
+  color: #1a1713;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -167,13 +167,13 @@
   margin: 1.15rem 0;
 }
 .prose-article a {
-  color: #24405e;
+  color: #7e5e24;
   text-decoration: underline;
-  text-decoration-color: #c9c2b6;
+  text-decoration-color: #c8a86a;
   text-underline-offset: 3px;
 }
 .prose-article a:hover {
-  text-decoration-color: #24405e;
+  text-decoration-color: #7e5e24;
 }
 .prose-article ul,
 .prose-article ol {
@@ -190,24 +190,24 @@
   margin: 0.4rem 0;
 }
 .prose-article li::marker {
-  color: #a8a29a;
+  color: #9a917f;
 }
 .prose-article strong {
-  color: #14161a;
+  color: #1a1713;
   font-weight: 600;
 }
 .prose-article code {
   font-family: var(--font-mono), monospace;
   font-size: 0.86em;
-  background: #f2eee7;
-  border: 1px solid #e6e0d6;
+  background: #f3e8d2;
+  border: 1px solid #e4d9c4;
   padding: 0.08rem 0.32rem;
   border-radius: 3px;
-  color: #24405e;
+  color: #7e5e24;
 }
 .prose-article pre {
-  background: #14161a;
-  color: #ece7de;
+  background: #1a1713;
+  color: #f0e6d3;
   border-radius: 4px;
   padding: 1.1rem 1.2rem;
   overflow-x: auto;
@@ -219,14 +219,14 @@
   background: none;
   border: none;
   padding: 0;
-  color: #ece7de;
+  color: #f0e6d3;
   font-size: inherit;
 }
 .prose-article blockquote {
-  border-left: 2px solid #24405e;
+  border-left: 2px solid #7e5e24;
   padding-left: 1.1rem;
   margin: 1.6rem 0;
-  color: #5f646c;
+  color: #6b655a;
   font-style: italic;
 }
 .prose-article table {
@@ -237,7 +237,7 @@
 }
 .prose-article th,
 .prose-article td {
-  border-bottom: 1px solid #e2ddd4;
+  border-bottom: 1px solid #e4d9c4;
   padding: 0.6rem 0.55rem;
   text-align: left;
   vertical-align: top;
@@ -248,12 +248,12 @@
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #6b7078;
-  border-bottom: 1px solid #14161a;
+  color: #7a7469;
+  border-bottom: 1px solid #1a1713;
 }
 .prose-article hr {
   border: none;
-  border-top: 1px solid #e2ddd4;
+  border-top: 1px solid #e4d9c4;
   margin: 2.6rem 0;
 }
 .prose-article img {

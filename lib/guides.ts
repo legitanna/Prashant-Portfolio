@@ -14,6 +14,7 @@ export type GuideMeta = {
   updated?: string;
   readMinutes: number;
   keywords: string[];
+  figure?: string;
 };
 
 export type Guide = GuideMeta & { html: string };
@@ -32,6 +33,7 @@ function toMeta(slug: string, data: Record<string, unknown>): GuideMeta {
     updated: data.updated ? String(data.updated) : undefined,
     readMinutes: Number(data.readMinutes ?? 6),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
+    figure: data.figure ? String(data.figure) : undefined,
   };
 }
 
